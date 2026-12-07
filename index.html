@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What's your AI brew? · AI Espresso</title>
+  <meta name="description" content="Ten real situations from daily work with AI and coding agents. Find your brew.">
+  <meta property="og:title" content="What's your AI brew?">
+  <meta property="og:description" content="Ten real situations from daily work with AI and coding agents. Find your brew.">
+  <link rel="icon" type="image/png" href="assets/ai-espresso-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+
+  <header class="top">
+    <span class="logo"><img src="assets/ai-espresso-icon.png" alt=""><span class="wordmark"><span class="ai">AI</span> Espresso</span></span>
+  </header>
+
+  <main id="app">
+    <!-- Start -->
+    <section id="screen-start" class="screen">
+      <h1>What's your AI&nbsp;brew?</h1>
+      <p class="lead">Ten real situations from daily work with AI and coding agents. Pick what you would do, and find your brew.</p>
+      <p class="muted">It takes about 3 minutes. There are 5 brews to find.</p>
+      <p><button id="btn-start" type="button" class="btn btn-main">Start <span aria-hidden="true">→</span></button></p>
+    </section>
+
+    <!-- Question -->
+    <section id="screen-question" class="screen" hidden>
+      <div class="progress">
+        <p id="progress-text" class="progress-text">Shot 1 of 10</p>
+        <ol id="progress-bar" class="progress-bar" aria-hidden="true"></ol>
+      </div>
+      <h2 id="q-text" class="q-text"></h2>
+      <div id="q-options" class="options" role="group" aria-labelledby="q-text"></div>
+      <div id="q-feedback" class="feedback" aria-live="polite" hidden>
+        <p id="q-verdict" class="verdict"></p>
+        <p id="q-tip" class="tip"></p>
+        <button id="q-next" type="button" class="btn btn-main">Next shot <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section id="screen-result" class="screen" hidden>
+      <!-- The share card: made to look good in a screenshot. -->
+      <div id="share-card" class="share-card">
+        <div class="logo logo-card"><img src="assets/ai-espresso-icon.png" alt=""><span class="wordmark"><span class="ai">AI</span> Espresso</span></div>
+        <div class="result-head">
+          <svg id="cup" class="cup" viewBox="0 0 120 120" role="img" aria-label="Your brew in a cup">
+            <defs><clipPath id="cup-clip"><path d="M22 34 h66 l-7 58 a10 10 0 0 1 -10 9 h-32 a10 10 0 0 1 -10 -9 z"/></clipPath></defs>
+            <g clip-path="url(#cup-clip)">
+              <rect id="cup-fill" x="0" y="60" width="120" height="60" fill="#2E1A10"/>
+              <rect id="cup-top" x="0" y="60" width="120" height="6" fill="#C08548"/>
+              <g id="cup-ice" hidden>
+                <rect x="34" y="0" width="17" height="15" rx="3" fill="#F3ECE4" fill-opacity=".55" stroke="#FFFFFF" stroke-opacity=".7"/>
+                <rect x="55" y="0" width="16" height="14" rx="3" fill="#F3ECE4" fill-opacity=".5" stroke="#FFFFFF" stroke-opacity=".7" transform="rotate(12 63 7)"/>
+              </g>
+            </g>
+            <path d="M22 34 h66 l-7 58 a10 10 0 0 1 -10 9 h-32 a10 10 0 0 1 -10 -9 z" fill="none" stroke="#4A3128" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M87 46 h6 a12 12 0 0 1 0 24 h-9" fill="none" stroke="#4A3128" stroke-width="4" stroke-linecap="round"/>
+            <path id="cup-steam" d="M44 12 q6 7 0 14 M60 8 q6 8 0 16" fill="none" stroke="#6E5A4C" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <h1 id="r-title">You are a Cortado</h1>
+            <p id="r-score" class="score"></p>
+          </div>
+        </div>
+        <p id="r-text" class="lead"></p>
+        <p class="card-foot">What's your AI brew? · All the AI know-how you need, in one cup.</p>
+      </div>
+      <div class="actions">
+        <button id="btn-share" type="button" class="btn btn-main">Share my brew <span aria-hidden="true">→</span></button>
+      </div>
+      <p id="share-note" class="muted" aria-live="polite"></p>
+
+      <!-- One block: the hidden brews lead into the call to action. -->
+      <div class="cta">
+        <h2>Find the other drinks and brew stronger</h2>
+        <ul id="r-found" class="found-list" aria-describedby="r-found-title"></ul>
+        <p id="r-found-title" class="muted found-count">Brews found: 1 of 5</p>
+        <p class="next-chapter"><strong>Your next chapter:</strong> <span id="r-chapter"></span></p>
+        <p>The Basic guide has 14 chapters. Each chapter has its own drink, a clear method and prompts to try.</p>
+        <p class="offer">Use the code <strong>XMAS</strong> for 12 USD instead of 15 USD, until 31 Dec 2026.</p>
+        <div class="actions">
+          <a id="link-basic" class="btn btn-main" href="https://aiespresso.gumroad.com/l/basic/XMAS" target="_blank" rel="noopener">Get the Basic guide <span aria-hidden="true">→</span></a>
+          <a id="link-sample" class="btn btn-line" href="https://aiespresso.gumroad.com/l/free-sample" target="_blank" rel="noopener">Read the first two chapters <span aria-hidden="true">→</span></a>
+        </div>
+        <p id="link-note" class="muted" hidden></p>
+      </div>
+
+      <p class="again"><button id="btn-again" type="button" class="btn btn-line">Play again <span aria-hidden="true">→</span></button>
+        <span class="muted">Other answers give other brews.</span></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>AI Espresso · All the AI know-how you need, in one cup.</p>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
